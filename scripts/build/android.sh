@@ -27,10 +27,26 @@ else build_args || exit 1; case "$FW" in
     q flutter build apk --debug --target-platform android-x64 ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"} || fail
     OUT=$(ls build/app/outputs/flutter-apk/*debug*.apk 2>/dev/null | head -1) ;;
   expo)
+    GRADLE_ARGS=()
+    for a in ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"}; do
+      case "$a" in
+        -*|*:*) GRADLE_ARGS+=("$a") ;;
+        *=*) export "$a"; printf '%s\n' "$a" >> .env ;;
+        *) GRADLE_ARGS+=("$a") ;;
+      esac
+    done
     npm_install; q env CI=1 npx expo prebuild --platform android --no-install || fail
-    (cd android && q ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"}) || fail; OUT=$(apk android release) ;;
+    (cd android && q ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"}) || fail; OUT=$(apk android release) ;;
   react-native)
-    npm_install; (cd android && q ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"}) || fail; OUT=$(apk android release) ;;
+    GRADLE_ARGS=()
+    for a in ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"}; do
+      case "$a" in
+        -*|*:*) GRADLE_ARGS+=("$a") ;;
+        *=*) export "$a"; printf '%s\n' "$a" >> .env ;;
+        *) GRADLE_ARGS+=("$a") ;;
+      esac
+    done
+    npm_install; (cd android && q ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"}) || fail; OUT=$(apk android release) ;;
   capacitor)
     # Release APKs are unsigned in a fresh Capacitor project: the debug APK is self-contained
     npm_install; q npm run build --if-present; q npx cap sync android || fail
