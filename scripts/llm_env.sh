@@ -24,6 +24,24 @@ if [ -n "${LLM_BASE_URL:-}" ]; then
   esac
   export ANTHROPIC_BASE_URL="${LLM_BASE_URL%/}" ANTHROPIC_AUTH_TOKEN="$LLM_API_KEY" ANTHROPIC_API_KEY=""
   unset CLAUDE_CODE_OAUTH_TOKEN
+  # If llm_base_url points to an OpenAI-compatible /v1 endpoint (e.g. NVIDIA NIM),
+  # start the local Anthropic-to-OpenAI bridge so Claude Code can speak /v1/messages.
+  case "$ANTHROPIC_BASE_URL" in
+    */v1|https://integrate.api.nvidia.com*)
+      BRIDGE_PORT="${BRIDGE_PORT:-4100}"
+      BRIDGE_UPSTREAM_URL="${ANTHROPIC_BASE_URL%/}"
+      case "$BRIDGE_UPSTREAM_URL" in */v1) ;; *) BRIDGE_UPSTREAM_URL="${BRIDGE_UPSTREAM_URL}/v1" ;; esac
+      BRIDGE_UPSTREAM_URL="$BRIDGE_UPSTREAM_URL" BRIDGE_API_KEY="$LLM_API_KEY" BRIDGE_MODEL="$MODEL" BRIDGE_PORT="$BRIDGE_PORT" \
+        python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/anthropic_openai_bridge.py" >/tmp/llm-bridge.log 2>&1 &
+      for _ in $(seq 1 30); do
+        if python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${BRIDGE_PORT}/health', timeout=1)" >/dev/null 2>&1; then
+          break
+        fi
+        sleep 0.2
+      done
+      export ANTHROPIC_BASE_URL="http://127.0.0.1:${BRIDGE_PORT}"
+      ;;
+  esac
   # Claude Code also sends small background requests (titles, summaries) to its
   # "haiku" slot: the provider only knows MODEL, so every slot uses it
   for v in ANTHROPIC_MODEL ANTHROPIC_DEFAULT_OPUS_MODEL ANTHROPIC_DEFAULT_SONNET_MODEL \
