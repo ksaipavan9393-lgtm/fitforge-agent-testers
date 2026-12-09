@@ -30,7 +30,7 @@ else build_args || exit 1; case "$FW" in
     GRADLE_ARGS=()
     for a in ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"}; do
       case "$a" in
-        -*|*:*) GRADLE_ARGS+=("$a") ;;
+        -*) GRADLE_ARGS+=("$a") ;;
         *=*) export "$a"; printf '%s\n' "$a" >> .env ;;
         *) GRADLE_ARGS+=("$a") ;;
       esac
@@ -41,7 +41,7 @@ else build_args || exit 1; case "$FW" in
     GRADLE_ARGS=()
     for a in ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"}; do
       case "$a" in
-        -*|*:*) GRADLE_ARGS+=("$a") ;;
+        -*) GRADLE_ARGS+=("$a") ;;
         *=*) export "$a"; printf '%s\n' "$a" >> .env ;;
         *) GRADLE_ARGS+=("$a") ;;
       esac
