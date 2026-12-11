@@ -90,6 +90,96 @@
     "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
   },
   {
+    "id": "priya",
+    "platform": "android",
+    "profile": "Product analyst, 29, uses Indian English, tests full onboarding, Indian food scanner and barcode caching carefully.",
+    "goal": "Complete full sign-up, log steps/water, scan barcode and Snap Meal Indian portions end to end.",
+    "locale": "en-IN",
+    "geo": [12.9716, 77.5946],
+    "device": {"name": "Pixel 6, Android 13, 1.5x font", "profile": "pixel_6", "android_api": 33, "font_scale": 1.5, "theme": "light"}
+  },
+  {
+    "id": "carlos",
+    "platform": "android",
+    "profile": "Gym regular, 26, uses guest mode on an older dark phone and taps quickly through workouts and barcode scanner.",
+    "goal": "Explore without signing in, verify split day match, log first set immediately, and test food scanner.",
+    "locale": "es-MX",
+    "geo": [19.4326, -99.1332],
+    "device": {"name": "Pixel 3a, Android 12, dark", "profile": "pixel_3a", "android_api": 31, "font_scale": 1.15, "theme": "dark"}
+  },
+  {
+    "id": "tariq",
+    "platform": "android",
+    "profile": "Warehouse supervisor, 51, uses a compact low-API phone with 1.5x font, high contrast, and slow cellular data.",
+    "goal": "Complete onboarding and log sets/meals reliably on a slow network with readable large-text cards.",
+    "locale": "en-GB",
+    "geo": [51.5072, -0.1276],
+    "device": {"name": "Small phone, Android 10, slow network", "profile": "Nexus 5X", "android_api": 29, "font_scale": 1.5, "theme": "dark", "network": "slow", "increase_contrast": true}
+  },
+  {
+    "id": "mei",
+    "platform": "android",
+    "profile": "Nutrition student, 23, prefers guest mode and tests macro rings, custom foods, barcode, and Snap Meal.",
+    "goal": "Explore without signing in and test every nutrition, barcode, and Snap Meal portion flow end to end.",
+    "locale": "zh-CN",
+    "geo": [31.2304, 121.4737],
+    "device": {"name": "Pixel 8, Android 15, light", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "devon",
+    "platform": "android",
+    "profile": "Retired coach, 71, low vision, uses 200% font scale and high contrast text on a small Nexus 5.",
+    "goal": "Read every screen without cutoff or overlap at 200% font scale on a small phone.",
+    "locale": "en-US",
+    "geo": [37.7749, -122.4194],
+    "device": {"name": "Small phone, Android 11, 200% font", "profile": "Nexus 5", "android_api": 30, "font_scale": 2.0, "theme": "dark", "increase_contrast": true}
+  },
+  {
+    "id": "nadia",
+    "platform": "android",
+    "profile": "Physiotherapist, 35, tests intermittent connectivity across onboarding, workout sets, and AI Coach.",
+    "goal": "Verify offline queueing, toast feedback, and persistence across app backgrounding on flaky network.",
+    "locale": "fr-FR",
+    "geo": [48.8566, 2.3522],
+    "device": {"name": "Pixel 5, Android 12, flaky network", "profile": "pixel_5", "android_api": 31, "font_scale": 1.3, "theme": "light", "network": "flaky"}
+  },
+  {
+    "id": "vikram",
+    "platform": "android",
+    "profile": "Software engineer, 30, dark mode power user checking Indian dishes, split planner, and weigh-ins.",
+    "goal": "Sign up, verify 5-day hybrid split sync, scan barcode/Snap Meal, log weigh-in, and inspect Profile.",
+    "locale": "en-IN",
+    "geo": [19.076, 72.8777],
+    "device": {"name": "Pixel 7, Android 14, dark", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "sofia",
+    "platform": "android",
+    "profile": "Physio nurse, 42, red-blind (protanopia), relies on icons, labels, and 1.5x text rather than red/green color.",
+    "goal": "Verify status pills, PR badges, and macro cards remain clear under protanopia at 1.5x font scale.",
+    "locale": "it-IT",
+    "geo": [41.9028, 12.4964],
+    "device": {"name": "Pixel 4, Android 11, protanopia", "profile": "pixel_4", "android_api": 30, "font_scale": 1.5, "theme": "light", "color_filter": "protanopia", "increase_contrast": true}
+  },
+  {
+    "id": "omar",
+    "platform": "android",
+    "profile": "Strength coach, 48, uses a dark-themed Android tablet with 1.5x font to inspect dashboard and split charts.",
+    "goal": "Verify tablet layout spacing, progress charts, workout cards, and Profile/Legal modal.",
+    "locale": "en-US",
+    "geo": [40.7128, -74.006],
+    "device": {"name": "Pixel Tablet, Android 14, dark 1.5x", "profile": "pixel_tablet", "android_api": 34, "font_scale": 1.5, "theme": "dark"}
+  },
+  {
+    "id": "hana",
+    "platform": "android",
+    "profile": "Graduate student, 24, blue-yellow color blind (tritanopia), tests AI Coach, nutrition, and slow network behavior.",
+    "goal": "Complete all-screen audit with slow network, tritanopia filter, dark mode, and resilience relaunch check.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"name": "Pixel 6, Android 13, tritanopia slow", "profile": "pixel_6", "android_api": 33, "font_scale": 1.15, "theme": "dark", "color_filter": "tritanopia", "network": "slow"}
+  },
+  {
     "id": "clara",
     "platform": "ios",
     "profile": "Designer, 34, notices every misaligned pixel, refuses location access.",
